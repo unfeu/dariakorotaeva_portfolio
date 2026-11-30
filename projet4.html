@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réglementation des remontées mécaniques – POMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+h1,h2,h3{font-family:'Space Mono',ui-monospace,monospace;font-weight:700;margin:0;text-transform:lowercase;letter-spacing:-0.02em;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px;box-sizing:border-box}
+.navlink{background:linear-gradient(#2B3CD8,#2B3CD8) 0 100%/0 2px no-repeat;transition:background-size .35s ease,color .35s ease;padding-bottom:2px}
+.navlink:hover{background-size:100% 2px;color:#2B3CD8}
+.chip{border:1.5px solid #111;border-radius:999px;padding:3px 14px;font-size:13px;background:#fff;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.chip:hover{background:#2B3CD8;color:#fff;border-color:#2B3CD8}
+.cover img{display:block;width:100%;height:100%;object-fit:contain;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.cover:hover img{transform:scale(1.03)}
+.figbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;font:inherit}
+.figwrap{display:block;overflow:hidden;border:1px solid #CFCFCF;background:#fff;aspect-ratio:2/1}
+.figwrap img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.figbtn:hover img{transform:scale(1.04)}
+.figbtn:focus-visible{outline:3px solid #2B3CD8;outline-offset:3px}
+.stage{transition:background .3s ease,padding-left .35s cubic-bezier(.2,.7,.2,1)}
+.stage:hover{background:#F3F4FF;padding-left:16px}
+.nav2 .arrow{display:inline-block;transition:transform .3s ease}
+.nav2:hover .arrow{transform:translateX(10px)}
+.nav2.prev:hover .arrow{transform:translateX(-10px)}
+@keyframes loadup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.in1{animation:loadup .9s cubic-bezier(.2,.7,.2,1) .05s both}
+.in2{animation:loadup .9s cubic-bezier(.2,.7,.2,1) .2s both}
+.in3{animation:loadup .9s cubic-bezier(.2,.7,.2,1) .35s both}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s cubic-bezier(.6,0,.2,1) .8s forwards}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@supports (animation-timeline: view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  .progress{animation:grow linear both;animation-timeline:scroll(root)}
+}
+.progress{transform-origin:left;height:3px;background:#2B3CD8;transform:scaleX(0)}
+@supports not (animation-timeline: scroll()){ .progress{display:none} }
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .in1,.in2,.in3,.reveal,.progress{animation:none !important}
+  .in1,.in2,.in3,.reveal{opacity:1;transform:none}
+  .draw{animation:none;stroke-dashoffset:0}
+}
+</style>
+
+</head>
+<body style="margin:0">
+
+<div style="background:#fff;color:#111;font-family:'Space Mono',ui-monospace,monospace;font-size:15px;line-height:1.75">
+
+<header style="position:sticky;top:0;z-index:10;background:#fff">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px">
+<a href="index.html" style="font-weight:700;font-size:16px">Daria Korotaeva</a>
+<a class="navlink" href="index.html#projets" data-back style="font-weight:700">← retour aux projets</a>
+</div>
+<div class="progress"></div>
+</header>
+
+<!-- TITRE -->
+<section class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:28px">
+<h1 class="in2" style="font-size:clamp(30px,5.4vw,68px);line-height:1.05;color:#2B3CD8;max-width:1050px">formation e-learning « <span style="position:relative;display:inline-block">réglementation des remontées mécaniques<svg aria-hidden="true" viewBox="0 0 300 20" preserveAspectRatio="none" style="position:absolute;left:0;bottom:-.12em;width:100%;height:.18em;overflow:visible"><path class="draw" pathLength="1" vector-effect="non-scaling-stroke" d="M2 12 C 30 2, 60 20, 90 10 S 150 4, 180 12 S 250 18, 298 6" fill="none" stroke="#2B3CD8" stroke-width="4" stroke-linecap="round"></path></svg></span> »</h1>
+<p class="in3" style="margin:0;font-weight:700">POMA</p>
+<p class="in3" style="margin:0;max-width:700px;color:#333">Formation destinée aux exploitants et aux techniciens POMA sur les exigences réglementaires des installations de transport par câble. Projet réalisé en fin de mission chez POMA. J'ai mené des entretiens avec différents experts, rédigé le cahier des charges et réalisé un premier prototype de storyboard.</p>
+</section>
+
+<!-- FICHE -->
+<section class="wrap reveal" style="padding-bottom:64px">
+<div style="border-top:2px solid #111;border-bottom:1px solid #111;padding:28px 0;display:flex;flex-wrap:wrap;gap:32px">
+
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;color:#55555A">contexte</span>
+<span style="font-weight:700">POMA · exploitants et techniciens</span>
+</div>
+
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;color:#55555A">mon rôle</span>
+<span style="font-weight:700">ingénieure pédagogique, responsable de la phase d’analyse</span>
+</div>
+
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;color:#55555A">statut</span>
+<span style="font-weight:700">en cours · analyse terminée, conception à venir (automne 2026)</span>
+</div>
+
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;color:#55555A">cadre</span>
+<span style="font-weight:700">projet de fin de ma mission chez POMA</span>
+</div>
+
+</div>
+</section>
+
+<!-- DEMARCHE -->
+<section class="wrap" style="padding-bottom:88px;display:flex;flex-direction:column;gap:32px">
+<h2 class="reveal" style="font-size:clamp(28px,4vw,48px);line-height:1.1;color:#2B3CD8">project stages</h2>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+
+<li class="reveal stage" style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:26px 0;border-top:1px solid #111">
+<span style="flex:0 0 48px;font-weight:700;color:#2B3CD8">01</span>
+<h3 style="flex:1 1 200px;font-size:24px">besoin</h3>
+<p style="flex:2 1 400px;min-width:0;margin:0;color:#333">Les installations de transport par câble sont soumises à une réglementation précise que les exploitants et techniciens doivent connaître et appliquer. Ce savoir, détenu par des experts et dispersé dans des référentiels, devait être recensé, structuré et transformé en parcours à distance. J'ai mené des entretiens avec différents experts (bureau d'études, ingénieur système, responsable chantier…) pour croiser leurs visions des besoins.</p>
+</li>
+
+<li class="reveal stage" style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:26px 0;border-top:1px solid #111">
+<span style="flex:0 0 48px;font-weight:700;color:#2B3CD8">02</span>
+<h3 style="flex:1 1 200px;font-size:24px">objectifs</h3>
+<p style="flex:2 1 400px;min-width:0;margin:0;color:#333">Recenser les connaissances et compétences clés ; identifier les référentiels réglementaires pertinents ; définir des objectifs pédagogiques précis, mesurables et adaptés aux deux publics ; choisir des modalités d'évaluation cohérentes.</p>
+</li>
+
+<li class="reveal stage" style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:26px 0;border-top:1px solid #111">
+<span style="flex:0 0 48px;font-weight:700;color:#2B3CD8">03</span>
+<h3 style="flex:1 1 200px;font-size:24px">conception</h3>
+<p style="flex:2 1 400px;min-width:0;margin:0;color:#333">Démarche d'ingénierie de formation : entretiens avec des experts de métiers différents (bureau d'études, ingénieur système, responsable chantier…), identification des référentiels, puis cahier des charges (objectifs, persona, modalités d'évaluation, structure envisagée du parcours). Un prototype de storyboard permet aux experts de visualiser le module et de valider la direction avant la production.</p>
+</li>
+
+<li class="reveal stage" style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:26px 0;border-top:1px solid #111">
+<span style="flex:0 0 48px;font-weight:700;color:#2B3CD8">04</span>
+<h3 style="flex:1 1 200px;font-size:24px">production</h3>
+<p style="flex:2 1 400px;min-width:0;margin:0;color:#333">Livrables à ce jour : cahier des charges, persona de l'apprenant, modalités d'évaluation, prototype de storyboard, compte rendu des entretiens avec les experts.</p>
+</li>
+
+</ol>
+</section>
+
+<!-- COMPETENCES -->
+<section class="wrap reveal" style="padding-bottom:88px;display:flex;flex-direction:column;gap:24px">
+<h2 style="font-size:clamp(24px,3vw,36px);line-height:1.15;color:#2B3CD8">compétences démontrées</h2>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px">
+
+<li class="chip">Analyse de besoin</li>
+
+<li class="chip">Entretiens avec des experts</li>
+
+<li class="chip">Cahier des charges</li>
+
+<li class="chip">Persona</li>
+
+<li class="chip">Modalités d’évaluation</li>
+
+<li class="chip">Storyboard</li>
+
+<li class="chip">Objectifs pédagogiques</li>
+
+</ul>
+</section>
+
+<!-- NAVIGATION PROJETS -->
+<section class="wrap" style="padding-bottom:72px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between">
+<a class="nav2 prev" href="index.html#projets" data-back style="font-weight:700;font-size:18px;color:#2B3CD8"><span class="arrow">←</span> tous les projets</a>
+<a class="nav2" href="index.html#contact" style="font-weight:700;font-size:18px;color:#2B3CD8">me contacter <span class="arrow">→</span></a>
+</section>
+
+<footer class="wrap" style="padding-top:24px;padding-bottom:56px">
+<div style="border-top:2px solid #111;padding-top:28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:#55555A;font-size:13px">
+<span>© 2026 Daria Korotaeva — ingénieure pédagogique</span>
+<a class="navlink" href="index.html#contact">me contacter</a>
+</div>
+</footer>
+
+</div>
+
+
+<script>
+(function(){
+  var back=false,saved=0;
+  try{back=sessionStorage.getItem('dkBack')==='1';sessionStorage.removeItem('dkBack');saved=parseInt(sessionStorage.getItem('dkY')||'0',10)||0;}catch(e){}
+  var isHome=!!document.getElementById('projets');
+  if(isHome){
+    if(back){var go=function(){var r=document.documentElement;r.style.scrollBehavior='auto';if(saved>0)window.scrollTo(0,saved);else{var el=document.getElementById('projets');if(el)el.scrollIntoView();}r.style.scrollBehavior='';};[0,120,400,900].forEach(function(t){setTimeout(go,t);});}
+    var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;try{sessionStorage.setItem('dkY',String(Math.round(window.scrollY)));}catch(e){}});});
+  }
+  document.querySelectorAll('[data-back]').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('dkBack','1');}catch(e){}});});
+  var cp=document.querySelector('[data-copy]');
+  if(cp){cp.addEventListener('click',function(){try{navigator.clipboard.writeText('dariakorotaeva81@gmail.com').catch(function(){});}catch(e){}cp.textContent='copié ✓';});}
+  var lb=document.querySelector('[data-lb]');
+  if(lb){
+    var li=lb.querySelector('img'),lc=lb.querySelector('p');
+    document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){
+      var im=b.querySelector('img'),fig=b.parentNode.querySelector('figcaption');
+      li.src=im.src;li.alt=im.alt;lc.textContent=fig?fig.textContent:'';lb.style.display='block';});});
+    var close=function(){lb.style.display='none';};
+    lb.querySelectorAll('[data-close]').forEach(function(x){x.addEventListener('click',close);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  }
+})();
+</script>
+</body>
+</html>

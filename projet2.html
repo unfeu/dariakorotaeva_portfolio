@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boîte à outils numérique – LéA PelMel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+h1,h2,h3{font-family:'Space Mono',ui-monospace,monospace;font-weight:700;margin:0;text-transform:lowercase;letter-spacing:-0.02em;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px;box-sizing:border-box}
+.navlink{background:linear-gradient(#2B3CD8,#2B3CD8) 0 100%/0 2px no-repeat;transition:background-size .35s ease,color .35s ease;padding-bottom:2px}
+.navlink:hover{background-size:100% 2px;color:#2B3CD8}
+.chip{border:1.5px solid #111;border-radius:999px;padding:3px 14px;font-size:13px;background:#fff;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.chip:hover{background:#2B3CD8;color:#fff;border-color:#2B3CD8}
+.cover img{display:block;width:100%;height:100%;object-fit:contain;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.cover:hover img{transform:scale(1.03)}
+.figbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;font:inherit}
+.figwrap{display:block;overflow:hidden;border:1px solid #CFCFCF;background:#fff;aspect-ratio:2/1}
+.figwrap img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.figbtn:hover img{transform:scale(1.04)}
+.figbtn:focus-visible{outline:3px solid #2B3CD8;outline-offset:3px}
+.stage{transition:background .3s ease,padding-left .35s cubic-bezier(.2,.7,.2,1)}
+.stage:hover{background:#F3F4FF;padding-left:16px}
+.nav2 .arrow{display:inline-block;transition:transform .3s ease}
+.nav2:hover .arrow{transform:translateX(10px)}
+.nav2.prev:hover .arrow{transform:translateX(-10px)}
+@keyframes loadup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.in1{animation:loadup .9s cubic-bezier(.2,.7,.2,1) .05s both}
+.in2{animation:loadup .9s cubic-bezier(.2,.7,.2,1) .2s both}
+.in3{animation:loadup .9s cubic-bezier(.2,.7,.2,1) .35s both}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s cubic-bezier(.6,0,.2,1) .8s forwards}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@supports (animation-timeline: view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  .progress{animation:grow linear both;animation-timeline:scroll(root)}
+}
+.progress{transform-origin:left;height:3px;background:#2B3CD8;transform:scaleX(0)}
+@supports not (animation-timeline: scroll()){ .progress{display:none} }
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .in1,.in2,.in3,.reveal,.progress{animation:none !important}
+  .in1,.in2,.in3,.reveal{opacity:1;transform:none}
+  .draw{animation:none;stroke-dashoffset:0}
+}
+</style>
+
+</head>
+<body style="margin:0">
+
+<div style="background:#fff;color:#111;font-family:'Space Mono',ui-monospace,monospace;font-size:15px;line-height:1.75">
+
+<header style="position:sticky;top:0;z-index:10;background:#fff">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px">
+<a href="index.html" style="font-weight:700;font-size:16px">Daria Korotaeva</a>
+<a class="navlink" href="index.html#projets" data-back style="font-weight:700">← retour aux projets</a>
+</div>
+<div class="progress"></div>
+</header>
+
+<!-- TITRE -->
+<section class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:28px">
+<h1 class="in2" style="font-size:clamp(30px,5.4vw,68px);line-height:1.05;color:#2B3CD8;max-width:1050px">boîte à outils numérique pour la <span style="position:relative;display:inline-block">médiation de la lecture<svg aria-hidden="true" viewBox="0 0 300 20" preserveAspectRatio="none" style="position:absolute;left:0;bottom:-.12em;width:100%;height:.18em;overflow:visible"><path class="draw" pathLength="1" vector-effect="non-scaling-stroke" d="M2 12 C 30 2, 60 20, 90 10 S 150 4, 180 12 S 250 18, 298 6" fill="none" stroke="#2B3CD8" stroke-width="4" stroke-linecap="round"></path></svg></span></h1>
+<p class="in3" style="margin:0;font-weight:700">site web du LéA PelMel · projet tutoré de Master 2</p>
+<p class="in3" style="margin:0;max-width:700px;color:#333">Projet mené pour un vrai commanditaire (LéA PelMel, ENS de Lyon / INSPE de Strasbourg). En équipe de quatre, nous avons conçu un site qui regroupe des ateliers pédagogiques jusque-là dispersés, pour les enseignants du primaire et les étudiants en Master MEEF.</p>
+</section>
+
+<!-- FICHE -->
+<section class="wrap reveal" style="padding-bottom:64px">
+<div style="border-top:2px solid #111;border-bottom:1px solid #111;padding:28px 0;display:flex;flex-wrap:wrap;gap:32px">
+
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;color:#55555A">contexte</span>
+<span style="font-weight:700">Projet tutoré de Master 2 · LéA PelMel (ENS de Lyon / INSPE de Strasbourg)</span>
+</div>
+
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;color:#55555A">mon rôle</span>
+<span style="font-weight:700">conceptrice pédagogique et UX, coordination et relation commanditaire (équipe de 4)</span>
+</div>
+
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;color:#55555A">outils</span>
+<span style="font-weight:700">Canva Sites, Canva Code, Flourish, Google Drive</span>
+</div>
+
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;color:#55555A">cadre</span>
+<span style="font-weight:700">commanditaire réel · budget de 0 €</span>
+</div>
+
+</div>
+</section>
+
+<!-- DEMARCHE -->
+<section class="wrap" style="padding-bottom:88px;display:flex;flex-direction:column;gap:32px">
+<h2 class="reveal" style="font-size:clamp(28px,4vw,48px);line-height:1.1;color:#2B3CD8">project stages</h2>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+
+<li class="reveal stage" style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:26px 0;border-top:1px solid #111">
+<span style="flex:0 0 48px;font-weight:700;color:#2B3CD8">01</span>
+<h3 style="flex:1 1 200px;font-size:24px">besoin</h3>
+<p style="flex:2 1 400px;min-width:0;margin:0;color:#333">Le LéA PelMel réunit enseignants, chercheurs, formateurs et médiateurs du livre autour de pratiques qui engagent les élèves dans la lecture. Il fallait centraliser ses ateliers et ressources, les valoriser et les rendre directement utilisables en classe.</p>
+</li>
+
+<li class="reveal stage" style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:26px 0;border-top:1px solid #111">
+<span style="flex:0 0 48px;font-weight:700;color:#2B3CD8">02</span>
+<h3 style="flex:1 1 200px;font-size:24px">objectifs</h3>
+<p style="flex:2 1 400px;min-width:0;margin:0;color:#333">Une boîte à outils accessible sans inscription, où l'on trouve vite un atelier par thème ou mot-clé ; pour chaque atelier, une partie théorique et une fiche pratique téléchargeable ; un espace d'échange entre enseignants ; un site que l'équipe peut enrichir en autonomie.</p>
+</li>
+
+<li class="reveal stage" style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:26px 0;border-top:1px solid #111">
+<span style="flex:0 0 48px;font-weight:700;color:#2B3CD8">03</span>
+<h3 style="flex:1 1 200px;font-size:24px">conception</h3>
+<p style="flex:2 1 400px;min-width:0;margin:0;color:#333">Analyse des besoins (enseignants, étudiants MEEF), personas, cahier des charges. Sans budget, nous avons choisi une solution no-code sur Canva, facile à prendre en main. L'arborescence prend la forme d'une bibliothèque virtuelle : cinq étagères thématiques, des ateliers présentés comme des livres, une navigation par mots-clés et un forum. J'ai structuré les contenus : des fiches hétérogènes sont devenues un gabarit commun, et j'ai participé aux choix d'UX/UI et aux éléments graphiques.</p>
+</li>
+
+<li class="reveal stage" style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:26px 0;border-top:1px solid #111">
+<span style="flex:0 0 48px;font-weight:700;color:#2B3CD8">04</span>
+<h3 style="flex:1 1 200px;font-size:24px">production</h3>
+<p style="flex:2 1 400px;min-width:0;margin:0;color:#333">Site sur Canva Sites (accueil, étagères, pages d'ateliers, forum, mots-clés) ; fiches ateliers au gabarit commun ; éléments interactifs avec Canva Code et visualisations Flourish ; réunions hebdomadaires avec le commanditaire et comptes rendus ; remise du site, des accès administrateur et d'une documentation de prise en main.</p>
+</li>
+
+</ol>
+</section>
+
+<!-- LIVRABLES -->
+<section class="wrap" style="padding-bottom:88px;display:flex;flex-direction:column;gap:32px">
+<h2 class="reveal" style="font-size:clamp(28px,4vw,48px);line-height:1.1;color:#2B3CD8">livrables</h2>
+<div style="display:flex;flex-wrap:wrap;gap:44px 28px">
+
+<figure class="reveal" style="flex:1 1 480px;min-width:0;margin:0;display:flex;flex-direction:column;gap:14px">
+<button class="figbtn" data-open aria-label="Agrandir l'image">
+<span class="figwrap"><img src="images/13838d90fcd91e3f82f0590f8bcfd9ed.jpg" alt="Page d'accueil du site LéA PelMel avec trois bannières : les mots clefs, forum et témoignages, qui sommes-nous."></span>
+</button>
+<figcaption style="font-size:14px;color:#333">Page d'accueil : trois grandes entrées (mots clefs, forum et témoignages, qui sommes-nous).</figcaption>
+</figure>
+
+<figure class="reveal" style="flex:1 1 480px;min-width:0;margin:0;display:flex;flex-direction:column;gap:14px">
+<button class="figbtn" data-open aria-label="Agrandir l'image">
+<span class="figwrap"><img src="images/6d714aafa180cc41359a39c9eeb99b97.jpg" alt="Bibliothèque virtuelle : étagères en bois avec des ateliers présentés comme des livres empilés."></span>
+</button>
+<figcaption style="font-size:14px;color:#333">Arborescence en bibliothèque virtuelle : des étagères thématiques et des ateliers présentés comme des livres.</figcaption>
+</figure>
+
+<figure class="reveal" style="flex:1 1 480px;min-width:0;margin:0;display:flex;flex-direction:column;gap:14px">
+<button class="figbtn" data-open aria-label="Agrandir l'image">
+<span class="figwrap"><img src="images/dcd88021c6800071ed0dcd7249971b50.jpg" alt="En-tête d'une fiche atelier : titre, mots-clés et informations pratiques."></span>
+</button>
+<figcaption style="font-size:14px;color:#333">Fiche atelier : titre, mots-clés et informations pratiques (effectif, durée, cycles).</figcaption>
+</figure>
+
+<figure class="reveal" style="flex:1 1 480px;min-width:0;margin:0;display:flex;flex-direction:column;gap:14px">
+<button class="figbtn" data-open aria-label="Agrandir l'image">
+<span class="figwrap"><img src="images/9f04feed2b43dca454bac8a6ecaebb28.jpg" alt="Fiche atelier : compétences et objectifs, définition, point d'attention, critères de réussite, témoignage."></span>
+</button>
+<figcaption style="font-size:14px;color:#333">Fiche atelier : compétences et objectifs, définition, point d'attention, critères de réussite, témoignage.</figcaption>
+</figure>
+
+<figure class="reveal" style="flex:1 1 480px;min-width:0;margin:0;display:flex;flex-direction:column;gap:14px">
+<button class="figbtn" data-open aria-label="Agrandir l'image">
+<span class="figwrap"><img src="images/85f260144131cbb2d429b3b83a9553a6.jpg" alt="Fiche atelier : bouton de téléchargement de la fiche pratique et ressources."></span>
+</button>
+<figcaption style="font-size:14px;color:#333">Fiche pratique téléchargeable, ressources et ateliers similaires.</figcaption>
+</figure>
+
+</div>
+</section>
+
+<!-- COMPETENCES -->
+<section class="wrap reveal" style="padding-bottom:88px;display:flex;flex-direction:column;gap:24px">
+<h2 style="font-size:clamp(24px,3vw,36px);line-height:1.15;color:#2B3CD8">compétences démontrées</h2>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px">
+
+<li class="chip">Analyse de besoin et personas</li>
+
+<li class="chip">Cahier des charges</li>
+
+<li class="chip">Conception pédagogique</li>
+
+<li class="chip">Design UX/UI</li>
+
+<li class="chip">Prototypage no-code et IA générative (Canva Code)</li>
+
+<li class="chip">Relation avec un commanditaire réel</li>
+
+<li class="chip">Gestion de projet et comptes rendus</li>
+
+<li class="chip">Travail en équipe horizontale</li>
+
+<li class="chip">Adaptation aux contraintes (budget nul, contenus tardifs, validations indirectes)</li>
+
+</ul>
+</section>
+
+<!-- NAVIGATION PROJETS -->
+<section class="wrap" style="padding-bottom:72px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between">
+<a class="nav2 prev" href="index.html#projets" data-back style="font-weight:700;font-size:18px;color:#2B3CD8"><span class="arrow">←</span> tous les projets</a>
+<a class="nav2" href="index.html#contact" style="font-weight:700;font-size:18px;color:#2B3CD8">me contacter <span class="arrow">→</span></a>
+</section>
+
+<footer class="wrap" style="padding-top:24px;padding-bottom:56px">
+<div style="border-top:2px solid #111;padding-top:28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:#55555A;font-size:13px">
+<span>© 2026 Daria Korotaeva — ingénieure pédagogique</span>
+<a class="navlink" href="index.html#contact">me contacter</a>
+</div>
+</footer>
+
+<div data-lb style="display:none">
+<div role="dialog" aria-modal="true" aria-label="Image agrandie" data-close style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:rgba(17,17,17,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;box-sizing:border-box;cursor:zoom-out">
+<img src="images/13838d90fcd91e3f82f0590f8bcfd9ed.jpg" alt="Page d'accueil du site LéA PelMel avec trois bannières : les mots clefs, forum et témoignages, qui sommes-nous." style="max-width:min(1200px,92vw);max-height:76vh;object-fit:contain;background:#fff">
+<p style="margin:0;color:#fff;font-size:14px;max-width:760px;text-align:center">Page d'accueil : trois grandes entrées (mots clefs, forum et témoignages, qui sommes-nous).</p>
+<button data-close style="background:#fff;color:#111;border:0;padding:10px 22px;font-family:inherit;font-weight:700;font-size:15px;min-height:44px;cursor:pointer">fermer ✕</button>
+</div>
+</div>
+</div>
+
+
+<script>
+(function(){
+  var back=false,saved=0;
+  try{back=sessionStorage.getItem('dkBack')==='1';sessionStorage.removeItem('dkBack');saved=parseInt(sessionStorage.getItem('dkY')||'0',10)||0;}catch(e){}
+  var isHome=!!document.getElementById('projets');
+  if(isHome){
+    if(back){var go=function(){var r=document.documentElement;r.style.scrollBehavior='auto';if(saved>0)window.scrollTo(0,saved);else{var el=document.getElementById('projets');if(el)el.scrollIntoView();}r.style.scrollBehavior='';};[0,120,400,900].forEach(function(t){setTimeout(go,t);});}
+    var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;try{sessionStorage.setItem('dkY',String(Math.round(window.scrollY)));}catch(e){}});});
+  }
+  document.querySelectorAll('[data-back]').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('dkBack','1');}catch(e){}});});
+  var cp=document.querySelector('[data-copy]');
+  if(cp){cp.addEventListener('click',function(){try{navigator.clipboard.writeText('dariakorotaeva81@gmail.com').catch(function(){});}catch(e){}cp.textContent='copié ✓';});}
+  var lb=document.querySelector('[data-lb]');
+  if(lb){
+    var li=lb.querySelector('img'),lc=lb.querySelector('p');
+    document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){
+      var im=b.querySelector('img'),fig=b.parentNode.querySelector('figcaption');
+      li.src=im.src;li.alt=im.alt;lc.textContent=fig?fig.textContent:'';lb.style.display='block';});});
+    var close=function(){lb.style.display='none';};
+    lb.querySelectorAll('[data-close]').forEach(function(x){x.addEventListener('click',close);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  }
+})();
+</script>
+</body>
+</html>

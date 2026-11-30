@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daria Korotaeva – Ingénieure pédagogique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+h1,h2,h3{font-family:'Space Mono',ui-monospace,monospace;font-weight:700;margin:0;text-transform:lowercase;letter-spacing:-0.02em;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px;box-sizing:border-box}
+
+/* liens & boutons */
+.navlink{background:linear-gradient(#2B3CD8,#2B3CD8) 0 100%/0 2px no-repeat;transition:background-size .35s ease,color .35s ease;padding-bottom:2px}
+.navlink:hover{background-size:100% 2px;color:#2B3CD8}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-block;border:2px solid #2B3CD8;color:#2B3CD8;background:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:15px;padding:11px 20px;cursor:pointer;min-height:44px;box-sizing:border-box;transition:color .3s ease}
+.btn::before{content:'';position:absolute;inset:0;background:#2B3CD8;transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.btn:hover{color:#fff}
+.btn:hover::before{transform:translateY(0)}
+.btn-solid{background:#2B3CD8;color:#fff}
+.btn-solid::before{background:#111}
+.chip{border:1.5px solid #111;border-radius:999px;padding:3px 14px;font-size:13px;background:#fff;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.chip:hover{background:#2B3CD8;color:#fff;border-color:#2B3CD8}
+
+/* cartes projet */
+.row:hover .card{opacity:.5}
+.row:hover .card:hover{opacity:1}
+.card{transition:opacity .3s ease}
+.card .imgwrap{overflow:hidden}
+.card .img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+.card:hover .img{transform:scale(1.07);filter:contrast(1.1)}
+.card .arrow{display:inline-block;transition:transform .3s ease}
+.card:hover .arrow{transform:translateX(10px)}
+.card .ul{background:linear-gradient(#2B3CD8,#2B3CD8) 0 100%/0 3px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1);padding-bottom:3px}
+.card:hover .ul{background-size:100% 3px}
+
+/* chiffres clés */
+.stat{border:2px solid #111;background:#fff;box-shadow:6px 6px 0 #111;padding:24px;display:flex;flex-direction:column;gap:6px;transition:transform .25s ease,box-shadow .25s ease}
+.stat:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #2B3CD8}
+
+/* expérience & éducation */
+.pill{display:inline-block;border:1.5px solid #2B3CD8;border-radius:999px;padding:2px 16px;font-weight:700;font-size:14px}
+.pill-on{background:#2B3CD8;color:#fff}
+.pill-off{background:#fff;color:#2B3CD8}
+.exp{transition:transform .3s ease}
+.exp:hover{transform:translateX(8px)}
+.portrait{overflow:hidden}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.05);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+.portrait:hover img{transform:scale(1.04)}
+.bigarrow{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border:2px solid #111;border-radius:50%;color:#111;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.bigarrow svg{animation:bounce 1.8s ease-in-out infinite}
+.bigarrow:hover{background:#2B3CD8;color:#fff;border-color:#2B3CD8}
+@keyframes bounce{0%,100%{transform:translateY(-6px)}50%{transform:translateY(8px)}}
+.svc{display:block;font-size:clamp(22px,2.8vw,38px);line-height:1.25;letter-spacing:-0.02em;transition:transform .35s cubic-bezier(.2,.7,.2,1),color .3s ease}
+.svc:hover{transform:translateX(14px);color:#2B3CD8}
+.sticker{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.portraitbox:hover .sticker{transform:rotate(-6deg) scale(1.08)}
+
+/* timeline */
+.tl{margin:0 0 0 8px;padding:0;list-style:none;border-left:2px solid #111;display:flex;flex-direction:column;gap:36px}
+.tlitem{position:relative;padding-left:32px;display:flex;flex-direction:column;gap:4px}
+.tlitem::before{content:'';position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #2B3CD8;box-sizing:border-box;transition:background .3s ease,transform .3s ease}
+.tlitem:first-child::before{background:#2B3CD8}
+.tlitem:hover::before{background:#2B3CD8;transform:scale(1.25)}
+
+/* raccourcis */
+.shortcut{display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;border-bottom:2px solid #111;padding:14px 0;transition:color .3s ease,border-color .3s ease,padding-left .35s cubic-bezier(.2,.7,.2,1)}
+.shortcut:first-child{border-top:2px solid #111}
+.shortcut:hover{color:#2B3CD8;border-color:#2B3CD8;padding-left:12px}
+.sarrow{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:2px solid currentColor;border-radius:50%;transition:transform .3s ease,background .3s ease,color .3s ease}
+.shortcut:hover .sarrow{transform:translateY(4px);background:#2B3CD8;color:#fff;border-color:#2B3CD8}
+
+/* bandeau */
+.marquee{display:flex;width:max-content;animation:scrollx 45s linear infinite}
+.marqueewrap:hover .marquee{animation-play-state:paused}
+@keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* contact : mise en évidence à l'arrivée */
+@keyframes flash{0%{background:#E8EBFF}100%{background:#fff}}
+#contact:target .contactbox{animation:flash 1.8s ease both}
+
+/* entrée du hero */
+@keyframes loadup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.in1{animation:loadup .9s cubic-bezier(.2,.7,.2,1) .05s both}
+.in2{animation:loadup .9s cubic-bezier(.2,.7,.2,1) .2s both}
+.in3{animation:loadup .9s cubic-bezier(.2,.7,.2,1) .35s both}
+.in4{animation:loadup .9s cubic-bezier(.2,.7,.2,1) .5s both}
+.in5{animation:loadup 1.1s cubic-bezier(.2,.7,.2,1) .3s both}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s cubic-bezier(.6,0,.2,1) .9s forwards}
+.draw-v{stroke-dasharray:1;stroke-dashoffset:0}
+
+/* apparition au défilement (si le navigateur le permet) */
+@keyframes rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes drawv{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@supports (animation-timeline: view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  .draw-v{stroke-dashoffset:1;animation:drawv linear both;animation-timeline:view();animation-range:entry 10% entry 70%}
+  .progress{animation:grow linear both;animation-timeline:scroll(root)}
+}
+.progress{transform-origin:left;height:3px;background:#2B3CD8;transform:scaleX(0)}
+@supports not (animation-timeline: scroll()){ .progress{display:none} }
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .bigarrow svg,.marquee,.in1,.in2,.in3,.in4,.in5,.reveal,.progress,#contact:target .contactbox{animation:none !important}
+  .draw{animation:none;stroke-dashoffset:0}
+  .draw-v{animation:none !important;stroke-dashoffset:0}
+  .in1,.in2,.in3,.in4,.in5,.reveal{opacity:1;transform:none}
+}
+</style>
+
+</head>
+<body style="margin:0">
+
+<div style="background:#fff;color:#111;font-family:'Space Mono',ui-monospace,monospace;font-size:15px;line-height:1.75">
+
+<!-- NAV -->
+<header style="position:sticky;top:0;z-index:10;background:#fff">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px">
+<a href="#accueil" style="font-weight:700;font-size:16px">Daria Korotaeva</a>
+<nav aria-label="Navigation principale" style="display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+<a class="navlink" href="#accueil">accueil</a>
+<a class="navlink" href="#apropos">à propos</a>
+<a class="navlink" href="#projets">projets</a>
+<a class="btn" href="#contact">me contacter →</a>
+</nav>
+</div>
+<div class="progress"></div>
+</header>
+
+<!-- HERO -->
+<section id="accueil" class="wrap" style="padding-top:40px;padding-bottom:104px;display:flex;flex-direction:column;gap:56px">
+<h1 class="in1" style="font-size:clamp(28px,9.2vw,132px);line-height:.98;letter-spacing:-0.05em;text-transform:uppercase;color:#111;overflow-wrap:normal">portfolio<br>de l'ingénieure<br>pédagogique</h1>
+<ul class="in3" aria-label="Domaines d'expertise" style="margin:0;padding:18px 0;border-top:2px solid #111;border-bottom:2px solid #111;list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-weight:700;font-size:clamp(13px,1.3vw,17px);line-height:1.4">
+<li>ingénierie pédagogique et conception</li>
+<li aria-hidden="true" style="color:#2B3CD8;font-size:1.6em;line-height:1">*</li>
+<li>développement web et intégration de l'IA</li>
+<li aria-hidden="true" style="color:#2B3CD8;font-size:1.6em;line-height:1">*</li>
+<li>production graphique 2D et 3D</li>
+<li aria-hidden="true" style="color:#2B3CD8;font-size:1.6em;line-height:1">*</li>
+</ul>
+</section>
+
+<!-- A PROPOS -->
+<section id="apropos" class="wrap" style="padding-top:24px;padding-bottom:40px;display:flex;flex-direction:column;gap:112px">
+<div style="display:flex;flex-wrap:wrap;gap:48px 72px;align-items:flex-start">
+
+<!-- portrait -->
+<div class="reveal" style="flex:1 1 320px;min-width:0;position:relative;padding:28px 28px 8px 0">
+<div class="portrait" style="border:2px solid #111;border-radius:28px;height:480px;position:relative"><img src="images/09c6fa232b2ac7ff7f01c49132f7bca8.jpg" alt="Daria Korotaeva"></div>
+<svg aria-hidden="true" viewBox="0 0 300 460" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none"><path class="draw-v" pathLength="1" vector-effect="non-scaling-stroke" d="M240 10 C 290 40, 250 90, 290 130 C 320 170, 270 200, 296 240" fill="none" stroke="#2B3CD8" stroke-width="5" stroke-linecap="round"></path><path class="draw-v" pathLength="1" vector-effect="non-scaling-stroke" d="M8 330 C 4 380, 40 400, 60 430 C 80 456, 120 440, 150 452" fill="none" stroke="#2B3CD8" stroke-width="5" stroke-linecap="round"></path></svg>
+</div>
+
+<!-- présentation -->
+<div class="reveal" style="flex:1.2 1 380px;min-width:0;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 style="font-size:clamp(26px,3.4vw,40px);line-height:1.1;color:#2B3CD8">je suis <span style="text-transform:none">Daria Korotaeva</span></h2>
+<p style="margin:0;font-weight:700">ingénieure pédagogique · digital learning &amp; formation multimodale</p>
+</div>
+<p style="margin:0;color:#333">Ingénieure pédagogique à la croisée de la formation, du design graphique et des technologies numériques. Je conçois des expériences d'apprentissage de A à Z : j'analyse le besoin, je scénarise, puis je produis moi-même les modules, les illustrations et les univers visuels. Cette double compétence me permet de garder la cohérence entre le fond pédagogique et la forme, de l'idée jusqu'au déploiement. Je commence toujours par comprendre avant de créer.</p>
+<nav aria-label="Raccourcis" style="display:flex;flex-direction:column;max-width:460px">
+<a class="shortcut" href="#experience"><span>voir mon expérience</span><span class="sarrow" aria-hidden="true">↓</span></a>
+<a class="shortcut" href="#projets"><span>voir mes projets</span><span class="sarrow" aria-hidden="true">↓</span></a>
+</nav>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn btn-solid" href="https://drive.google.com/file/d/1Wi4WVqkgKMN-RsPrTvO-9KAZISvek0U-/view?usp=sharing" target="_blank" rel="noopener">télécharger mon cv ↓</a>
+<a class="btn" href="#contact">me contacter →</a>
+</div>
+</div>
+</div>
+
+<!-- expérience, éducation et chiffres clés -->
+<div id="experience" style="display:flex;flex-wrap:wrap;gap:64px 72px;align-items:flex-start">
+<div style="flex:1.2 1 420px;min-width:0;display:flex;flex-direction:column;gap:56px">
+<div class="reveal">
+<h3 style="font-size:28px;color:#2B3CD8;margin-bottom:28px">expérience</h3>
+<ol class="tl">
+
+<li class="tlitem">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="pill pill-on">2026</span><span style="font-size:13px;color:#55555A">août → sept. 2026</span></div>
+<span style="font-size:13px;color:#55555A">POMA via Randstad Professional · Voreppe</span>
+<strong>Ingénieure pédagogique (intérim)</strong>
+<span style="font-size:14px;color:#333">Projet 'prévention des risques' ; Conception des contenus digitaux et des illustrations.</span>
+</li>
+
+<li class="tlitem">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="pill pill-off">2025 – 2026</span><span style="font-size:13px;color:#55555A">sept. 2025 → août 2026</span></div>
+<span style="font-size:13px;color:#55555A">POMA · Voreppe</span>
+<strong>Alternante ingénierie pédagogique</strong>
+<span style="font-size:14px;color:#333">Formations digitales; Scénarisation des contenus; Administration de la plateforme LMS Upilot; Coordination de projets avec des experts métier.</span>
+</li>
+
+<li class="tlitem">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="pill pill-off">2021 – 2022</span><span style="font-size:13px;color:#55555A">déc. 2021 → déc. 2022</span></div>
+<span style="font-size:13px;color:#55555A">La Mediafactory du Centre de Jeunesse · Luxembourg</span>
+<strong>Médiatrice artistique et numérique – Projet Erasmus+</strong>
+<span style="font-size:14px;color:#333">Animation des ateliers d'art numérique et de design visuel en contexte interculturel ; Production multimédia.</span>
+</li>
+
+<li class="tlitem">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="pill pill-off">2019 – 2024</span><span style="font-size:13px;color:#55555A">janv. 2019 → sept. 2024</span></div>
+<span style="font-size:13px;color:#55555A">Freelance · France</span>
+<strong>Formatrice &amp; conceptrice e-learning (FLE, ESL)</strong>
+<span style="font-size:14px;color:#333">Parcours et modules e-learning sur mesure ; Accompagnement à distance ; Gestion du LMS Edvibe.</span>
+</li>
+
+</ol>
+</div>
+<div class="reveal">
+<h3 style="font-size:28px;color:#2B3CD8;margin-bottom:28px">éducation</h3>
+<ol class="tl">
+
+<li class="tlitem">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="pill pill-on">2024 – 2026</span><span style="font-size:13px;color:#55555A">sept. 2024 → juil. 2026</span></div>
+<span style="font-size:13px;color:#55555A">Université de Strasbourg · France</span>
+<strong>Master SEF : ingénierie des systèmes numériques virtuels pour l'apprentissage</strong>
+</li>
+
+<li class="tlitem">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="pill pill-off">2014 – 2019</span><span style="font-size:13px;color:#55555A">sept. 2014 → août 2019</span></div>
+<span style="font-size:13px;color:#55555A">Université d'État de Vyatka · Kirov, Russie</span>
+<strong>Bachelor en sciences du langage : didactique des langues étrangères</strong>
+</li>
+
+</ol>
+</div>
+<div class="reveal">
+<h3 style="font-size:28px;color:#2B3CD8;margin-bottom:28px">langues</h3>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px">
+
+<li class="chip"><strong>Anglais</strong> · C1–C2</li>
+
+<li class="chip"><strong>Français</strong> · C1–C2</li>
+
+<li class="chip"><strong>Russe</strong> · natif</li>
+
+<li class="chip"><strong>Allemand</strong> · A2</li>
+
+</ul>
+</div>
+</div>
+<div class="reveal" style="flex:1 1 340px;min-width:0;display:flex;flex-wrap:wrap;gap:28px">
+
+<div class="stat" style="flex:1 1 180px;min-width:0">
+<span style="font-weight:700;font-size:clamp(34px,4vw,48px);line-height:1.1;color:#2B3CD8">7 ans</span>
+<span style="font-size:14px;color:#333">d'expérience dans la conception pédagogique et la formation multimodale</span>
+</div>
+
+<div class="stat" style="flex:1 1 180px;min-width:0">
+<span style="font-weight:700;font-size:clamp(34px,4vw,48px);line-height:1.1;color:#2B3CD8">7</span>
+<span style="font-size:14px;color:#333">domaines de compétences (ingénierie de formation, conception numérique, graphisme 2D &amp; 3D, réalité virtuelle, gestion de projet, développement web &amp; no-code, IA ontologique &amp; data mining)</span>
+</div>
+
+<div class="stat" style="flex:1 1 180px;min-width:0">
+<span style="font-weight:700;font-size:clamp(34px,4vw,48px);line-height:1.1;color:#2B3CD8">6+</span>
+<span style="font-size:14px;color:#333">outils d'auteur maîtrisés (Articulate 360, Genially, Canva, Procreate, Adobe Suite, Blender)</span>
+</div>
+
+<div class="stat" style="flex:1 1 180px;min-width:0">
+<span style="font-weight:700;font-size:clamp(34px,4vw,48px);line-height:1.1;color:#2B3CD8">3</span>
+<span style="font-size:14px;color:#333">expériences professionnelles internationales (Russie, Luxembourg, France)</span>
+</div>
+
+<div class="stat" style="flex:1 1 180px;min-width:0">
+<span style="font-weight:700;font-size:clamp(34px,4vw,48px);line-height:1.1;color:#2B3CD8">4 langues</span>
+<span style="font-size:14px;color:#333">anglais, français, russe, allemand</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FLECHE VERS LES PROJETS -->
+<section class="wrap" style="padding-top:56px;padding-bottom:24px;display:flex;flex-direction:column;align-items:center;gap:20px">
+<p style="margin:0;font-weight:700;letter-spacing:.04em">voir les projets</p>
+<a class="bigarrow" href="#projets" aria-label="Aller aux projets">
+<svg aria-hidden="true" width="40" height="64" viewBox="0 0 40 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4 V58 M5 43 L20 58 L35 43"></path></svg>
+</a>
+</section>
+
+<!-- PROJETS -->
+<section id="projets" class="wrap" style="padding-top:72px;padding-bottom:8px">
+<h2 class="reveal" style="font-size:clamp(40px,8vw,112px);line-height:1;color:#2B3CD8;letter-spacing:-0.05em">projets</h2>
+</section>
+
+<!-- BRANCHES -->
+
+<section id="ingenierie" class="wrap" style="padding-top:72px;padding-bottom:24px">
+<div style="border-top:2px solid #111;padding-top:36px;display:flex;flex-direction:column;gap:40px">
+<div class="reveal" style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;justify-content:space-between">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:clamp(28px,4vw,48px);line-height:1.1;color:#2B3CD8">ingénierie pédagogique et conception</h2>
+
+<svg aria-hidden="true" viewBox="0 0 300 20" style="width:min(300px,70%);height:20px;overflow:visible"><path class="draw-v" pathLength="1" d="M2 12 C 30 2, 60 20, 90 10 S 150 4, 180 12 S 250 18, 298 6" fill="none" stroke="#2B3CD8" stroke-width="4" stroke-linecap="round"></path></svg>
+
+
+
+</div>
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:13px;color:#55555A">outils &amp; méthodes</span>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px">
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">Analyse des besoins</li>
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">Scénarisation pédagogique</li>
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">Gestion de projet de formation</li>
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">Suivi des apprenants</li>
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">LMS Upilot, Moodle, Edvibe</li>
+
+</ul>
+</div>
+</div>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:28px">
+
+<div class="reveal" style="flex:1 1 320px;min-width:0;display:flex">
+<a class="card" href="projet1.html" style="flex: 1; display: flex; flex-direction: column; gap: 16px; position: relative">
+<div class="imgwrap" style="height:260px;background:#F1EEE7">
+
+<img class="img" src="images/37912f656ad2d9fc2e17b40c7ce449bf.jpg" alt="Visuel typographique : « module de formation » en lettres blanches sur un fond dégradé bleu et rose." style="display:block;width:100%;height:100%;object-fit:cover">
+
+
+</div>
+<h3 style="font-size:22px;line-height:1.2;text-transform:none"><span class="ul">« prévention des risques professionnels » · POMA Groupe</span></h3>
+<p style="margin:0;color:#333;font-size:14px">Parcours e-learning obligatoire pour tous les collaborateurs de POMA : 6 leçons, de l'analyse du besoin à la mise en ligne.</p>
+<span style="font-weight:700;color:#2B3CD8">voir le projet <span class="arrow">→</span></span>
+</a>
+</div>
+
+<div class="reveal" style="flex:1 1 320px;min-width:0;display:flex">
+<a class="card" href="projet3.html" style="flex: 1; display: flex; flex-direction: column; gap: 16px; position: relative">
+<div class="imgwrap" style="height:260px;background:#F1EEE7">
+
+<img class="img" src="images/4539b32253729f7fcaccbe75901b7f52.jpg" alt="Visuel typographique : « jeu sérieux » en lettres blanches sur un fond dégradé bleu et lavande." style="display:block;width:100%;height:100%;object-fit:cover">
+
+
+</div>
+<h3 style="font-size:22px;line-height:1.2;text-transform:none"><span class="ul">« lumeria » · jeu sérieux</span></h3>
+<p style="margin:0;color:#333;font-size:14px">Jeu sérieux pour apprendre le triangle d'exposition en photographie.</p>
+<span style="font-weight:700;color:#2B3CD8">voir le projet <span class="arrow">→</span></span>
+</a>
+</div>
+
+<div class="reveal" style="flex:1 1 320px;min-width:0;display:flex">
+<a class="card" href="projet4.html" style="flex: 1; display: flex; flex-direction: column; gap: 16px; position: relative">
+<div class="imgwrap" style="height:260px;background:#F1EEE7">
+
+<img class="img" src="images/d03ea846d078be3ece01d65372bd3419.jpg" alt="Visuel typographique : « cahier de charge » en lettres blanches sur un fond dégradé bleu et rose." style="display:block;width:100%;height:100%;object-fit:cover">
+
+
+</div>
+<h3 style="font-size:22px;line-height:1.2;text-transform:none"><span class="ul">« réglementation des remontées mécaniques » · POMA</span></h3>
+<p style="margin:0;color:#333;font-size:14px">La conception de la future formation e-learning.</p>
+<span style="font-weight:700;color:#2B3CD8">voir le projet <span class="arrow">→</span></span>
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="numerique" class="wrap" style="padding-top:72px;padding-bottom:24px">
+<div style="border-top:2px solid #111;padding-top:36px;display:flex;flex-direction:column;gap:40px">
+<div class="reveal" style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;justify-content:space-between">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:clamp(28px,4vw,48px);line-height:1.1;color:#2B3CD8">développement web</h2>
+
+
+<svg aria-hidden="true" viewBox="0 0 300 20" style="width:min(300px,70%);height:20px;overflow:visible"><path class="draw-v" pathLength="1" d="M2 10 Q 20 0 38 10 T 74 10 T 110 10 T 146 10 T 182 10 T 218 10 T 254 10 T 298 10" fill="none" stroke="#2B3CD8" stroke-width="4" stroke-linecap="round"></path></svg>
+
+
+</div>
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:13px;color:#55555A">outils &amp; méthodes</span>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px">
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">HTML5, CSS, JavaScript</li>
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">No-code</li>
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">A-Frame (intermédiaire)</li>
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">Unity (débutant)</li>
+
+</ul>
+</div>
+</div>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:28px">
+
+<div class="reveal" style="flex:1 1 320px;min-width:0;display:flex">
+<a class="card" href="projet2.html" style="flex: 1; display: flex; flex-direction: column; gap: 16px; position: relative">
+<div class="imgwrap" style="height:260px;background:#F1EEE7">
+
+<img class="img" src="images/93d5150dcc7931ec5805721e2a6903b5.jpg" alt="Illustration abstraite : deux bulles de dialogue, l'une grise, l'autre bleue, avec de petites silhouettes posées dessus." style="display:block;width:100%;height:100%;object-fit:cover">
+
+
+</div>
+<h3 style="font-size:22px;line-height:1.2;text-transform:none"><span class="ul">« boîte à outils numérique » · LéA PelMel</span></h3>
+<p style="margin:0;color:#333;font-size:14px">Site web de médiation de la lecture pour un vrai commanditaire : une bibliothèque virtuelle d'ateliers, sans budget.</p>
+<span style="font-weight:700;color:#2B3CD8">voir le projet <span class="arrow">→</span></span>
+</a>
+</div>
+
+<div class="reveal" style="flex:1 1 320px;min-width:0;display:flex">
+<a class="card" href="projet5.html" style="flex: 1; display: flex; flex-direction: column; gap: 16px; position: relative">
+<div class="imgwrap" style="height:260px;background:#F1EEE7">
+
+<img class="img" src="images/c11010f0f4fb37b08b1bc93050a5a493.jpg" alt="Couverture typographique : site web code" style="display:block;width:100%;height:100%;object-fit:cover">
+
+
+</div>
+<h3 style="font-size:22px;line-height:1.2;text-transform:none"><span class="ul">application de gestion de tâches · to-do list</span></h3>
+<p style="margin:0;color:#333;font-size:14px">Application web en équipe de quatre : créer, trier et suivre ses tâches, avec stockage local.</p>
+<span style="font-weight:700;color:#2B3CD8">voir le projet <span class="arrow">→</span></span>
+</a>
+</div>
+
+<div class="reveal" style="flex:1 1 320px;min-width:0;display:flex">
+<a class="card" href="projet6.html" style="flex: 1; display: flex; flex-direction: column; gap: 16px; position: relative">
+<div class="imgwrap" style="height:260px;background:#F1EEE7">
+
+<img class="img" src="images/e6735bc8865bf405d123880fa5a46149.jpg" alt="Couverture typographique : réalité virtuelle" style="display:block;width:100%;height:100%;object-fit:cover">
+
+
+</div>
+<h3 style="font-size:22px;line-height:1.2;text-transform:none"><span class="ul">réalité virtuelle · espèces menacées</span></h3>
+<p style="margin:0;color:#333;font-size:14px">Jeu 3D à la première personne pour apprendre à reconnaître les espèces en danger, jouable en ligne.</p>
+<span style="font-weight:700;color:#2B3CD8">voir le projet <span class="arrow">→</span></span>
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="graphisme" class="wrap" style="padding-top:72px;padding-bottom:24px">
+<div style="border-top:2px solid #111;padding-top:36px;display:flex;flex-direction:column;gap:40px">
+<div class="reveal" style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;justify-content:space-between">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:clamp(28px,4vw,48px);line-height:1.1;color:#2B3CD8">production multimédia &amp; design graphique</h2>
+
+
+
+<svg aria-hidden="true" viewBox="0 0 300 24" style="width:min(300px,70%);height:24px;overflow:visible"><path class="draw-v" pathLength="1" d="M4 14 C 80 6, 200 20, 296 8" fill="none" stroke="#2B3CD8" stroke-width="14" stroke-linecap="round" opacity=".85"></path></svg>
+
+</div>
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:13px;color:#55555A">outils &amp; méthodes</span>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px">
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">Suite Adobe (expert)</li>
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">HeyGen (expert)</li>
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">Blender (intermédiaire)</li>
+
+<li style="font-weight:700;border-bottom:1px solid #D0D0D0;padding:6px 0">Canva</li>
+
+</ul>
+</div>
+</div>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:28px">
+
+<div class="reveal" style="flex:1 1 320px;min-width:0;display:flex">
+<a class="card" href="projet7.html" style="flex: 1; display: flex; flex-direction: column; gap: 16px; position: relative">
+<div class="imgwrap" style="height:260px;background:#F1EEE7">
+
+<img class="img" src="images/6bf8099d41deb1b68d9f9a0b15571f4b.jpg" alt="Couverture typographique : production audio-visuelle" style="display:block;width:100%;height:100%;object-fit:cover">
+
+
+</div>
+<h3 style="font-size:22px;line-height:1.2;text-transform:none"><span class="ul">production audio-visuelle · « Travelling Home » et « Home Sweet Home »</span></h3>
+<p style="margin:0;color:#333;font-size:14px">Deux films publiés qui couvrent différement le thème de la 'maison'</p>
+<span style="font-weight:700;color:#2B3CD8">voir le projet <span class="arrow">→</span></span>
+</a>
+</div>
+
+<div class="reveal" style="flex:1 1 320px;min-width:0;display:flex">
+<a class="card" href="projet8.html" style="flex: 1; display: flex; flex-direction: column; gap: 16px; position: relative">
+<div class="imgwrap" style="height:260px;background:#F1EEE7">
+
+<img class="img" src="images/9889a16f6e991e186fd9a17a44a9a5e4.jpg" alt="Couverture typographique : 2D" style="display:block;width:100%;height:100%;object-fit:cover">
+
+
+</div>
+<h3 style="font-size:22px;line-height:1.2;text-transform:none"><span class="ul">illustration 2D · Mediafactory</span></h3>
+<p style="margin:0;color:#333;font-size:14px">Avatars de l'équipe et affiche des règles de tournage, nés d'une initiative personnelle.</p>
+<span style="font-weight:700;color:#2B3CD8">voir le projet <span class="arrow">→</span></span>
+</a>
+</div>
+
+<div class="reveal" style="flex:1 1 320px;min-width:0;display:flex">
+<a class="card" href="projet9.html" style="flex: 1; display: flex; flex-direction: column; gap: 16px; position: relative">
+<div class="imgwrap" style="height:260px;background:#F1EEE7">
+
+<img class="img" src="images/444fbf210c80c2dab425127f9fb5a2d7.jpg" alt="Couverture typographique : 3D" style="display:block;width:100%;height:100%;object-fit:cover">
+
+
+</div>
+<h3 style="font-size:22px;line-height:1.2;text-transform:none"><span class="ul">modélisation 3D </span></h3>
+<p style="margin:0;color:#333;font-size:14px">Un personnage-jouet modélisé.</p>
+<span style="font-weight:700;color:#2B3CD8">voir le projet <span class="arrow">→</span></span>
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- CONTACT -->
+<footer id="contact" class="wrap" style="padding-top:96px;padding-bottom:56px">
+<div class="contactbox reveal" style="border-top:2px solid #111;padding:56px 0 8px;display:flex;flex-direction:column;gap:32px">
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<li class="chip" style="font-size:16px;padding:6px 18px">email | <a class="navlink" href="mailto:dariakorotaeva81@gmail.com"><strong>dariakorotaeva81@gmail.com</strong></a></li>
+<li class="chip" style="font-size:16px;padding:6px 18px">tel | <a class="navlink" href="tel:+33762801104"><strong>07 62 80 11 04</strong></a></li>
+<li class="chip" style="font-size:16px;padding:6px 18px">lieu | <strong>Lille (59000), France · télétravail ou présentiel</strong></li>
+<li class="chip" style="font-size:16px;padding:6px 18px">linkedin | <a class="navlink" href="https://www.linkedin.com/in/daria-korotaeva-fr/" target="_blank" rel="noopener"><strong>@daria-korotaeva-fr</strong></a></li>
+</ul>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<button class="btn btn-solid" data-copy>copier l'email</button>
+<a class="btn" href="https://drive.google.com/file/d/1Wi4WVqkgKMN-RsPrTvO-9KAZISvek0U-/view?usp=sharing" target="_blank" rel="noopener">télécharger mon cv ↓</a>
+</div>
+<p style="margin:24px 0 0;color:#55555A;font-size:13px">© 2026 Daria Korotaeva — ingénieure pédagogique</p>
+</div>
+</footer>
+
+</div>
+
+
+<script>
+(function(){
+  var back=false,saved=0;
+  try{back=sessionStorage.getItem('dkBack')==='1';sessionStorage.removeItem('dkBack');saved=parseInt(sessionStorage.getItem('dkY')||'0',10)||0;}catch(e){}
+  var isHome=!!document.getElementById('projets');
+  if(isHome){
+    if(back){var go=function(){var r=document.documentElement;r.style.scrollBehavior='auto';if(saved>0)window.scrollTo(0,saved);else{var el=document.getElementById('projets');if(el)el.scrollIntoView();}r.style.scrollBehavior='';};[0,120,400,900].forEach(function(t){setTimeout(go,t);});}
+    var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;try{sessionStorage.setItem('dkY',String(Math.round(window.scrollY)));}catch(e){}});});
+  }
+  document.querySelectorAll('[data-back]').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('dkBack','1');}catch(e){}});});
+  var cp=document.querySelector('[data-copy]');
+  if(cp){cp.addEventListener('click',function(){try{navigator.clipboard.writeText('dariakorotaeva81@gmail.com').catch(function(){});}catch(e){}cp.textContent='copié ✓';});}
+  var lb=document.querySelector('[data-lb]');
+  if(lb){
+    var li=lb.querySelector('img'),lc=lb.querySelector('p');
+    document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){
+      var im=b.querySelector('img'),fig=b.parentNode.querySelector('figcaption');
+      li.src=im.src;li.alt=im.alt;lc.textContent=fig?fig.textContent:'';lb.style.display='block';});});
+    var close=function(){lb.style.display='none';};
+    lb.querySelectorAll('[data-close]').forEach(function(x){x.addEventListener('click',close);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  }
+})();
+</script>
+</body>
+</html>
